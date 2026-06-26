@@ -2913,6 +2913,11 @@ export class Dispatcher {
     this.appStore._setShowCommitLengthWarning(showCommitLengthWarning)
   }
 
+  /** Show or hide the Git CLI console panel. */
+  public setShowGitCliConsole(showGitCliConsole: boolean) {
+    this.appStore._setShowGitCliConsole(showGitCliConsole)
+  }
+
   public setNotificationsEnabled(notificationsEnabled: boolean) {
     this.appStore._setNotificationsEnabled(notificationsEnabled)
   }

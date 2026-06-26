@@ -453,6 +453,7 @@ const pushPullButtonWidthConfigKey: string = 'push-pull-button-width'
 const askToMoveToApplicationsFolderDefault: boolean = true
 const confirmRepoRemovalDefault: boolean = true
 const showCommitLengthWarningDefault: boolean = false
+const showGitCliConsoleDefault: boolean = true
 const confirmDiscardChangesDefault: boolean = true
 const confirmDiscardChangesPermanentlyDefault: boolean = true
 const confirmDiscardStashDefault: boolean = true
@@ -465,6 +466,7 @@ const confirmWorktreeRemovalDefault: boolean = true
 const askToMoveToApplicationsFolderKey: string = 'askToMoveToApplicationsFolder'
 const confirmRepoRemovalKey: string = 'confirmRepoRemoval'
 const showCommitLengthWarningKey: string = 'showCommitLengthWarning'
+const showGitCliConsoleKey: string = 'showGitCliConsole'
 const confirmDiscardChangesKey: string = 'confirmDiscardChanges'
 const confirmDiscardStashKey: string = 'confirmDiscardStash'
 const confirmCheckoutCommitKey: string = 'confirmCheckoutCommit'
@@ -671,6 +673,7 @@ export class AppStore extends TypedBaseStore<IAppState> {
   private useWindowsOpenSSH: boolean = false
 
   private showCommitLengthWarning: boolean = showCommitLengthWarningDefault
+  private showGitCliConsole: boolean = showGitCliConsoleDefault
 
   private hasUserViewedStash = false
 
@@ -1246,6 +1249,7 @@ export class AppStore extends TypedBaseStore<IAppState> {
       apiRepositories: this.apiRepositoriesStore.getState(),
       useWindowsOpenSSH: this.useWindowsOpenSSH,
       showCommitLengthWarning: this.showCommitLengthWarning,
+      showGitCliConsole: this.showGitCliConsole,
       optOutOfUsageTracking: this.statsStore.getOptOut(),
       currentOnboardingTutorialStep: this.currentOnboardingTutorialStep,
       repositoryIndicatorsEnabled: this.repositoryIndicatorsEnabled,
@@ -2401,6 +2405,11 @@ export class AppStore extends TypedBaseStore<IAppState> {
     this.showCommitLengthWarning = getBoolean(
       showCommitLengthWarningKey,
       showCommitLengthWarningDefault
+    )
+
+    this.showGitCliConsole = getBoolean(
+      showGitCliConsoleKey,
+      showGitCliConsoleDefault
     )
 
     this.confirmDiscardChanges = getBoolean(
@@ -4139,6 +4148,12 @@ export class AppStore extends TypedBaseStore<IAppState> {
   public _setShowCommitLengthWarning(showCommitLengthWarning: boolean) {
     setBoolean(showCommitLengthWarningKey, showCommitLengthWarning)
     this.showCommitLengthWarning = showCommitLengthWarning
+    this.emitUpdate()
+  }
+
+  public _setShowGitCliConsole(showGitCliConsole: boolean) {
+    setBoolean(showGitCliConsoleKey, showGitCliConsole)
+    this.showGitCliConsole = showGitCliConsole
     this.emitUpdate()
   }
 

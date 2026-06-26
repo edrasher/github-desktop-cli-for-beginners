@@ -1,0 +1,128 @@
+// When the console is docked, let the main view shrink to make room for it
+// (a column flex child won't shrink below its content height without this).
+#desktop-app-contents.with-git-cli-console > .ui-view {
+  min-height: 0;
+}
+
+// The "Git CLI console" — a dockable panel that reveals the underlying git
+// commands Desktop runs, so beginners can learn the CLI by example.
+.git-cli-console {
+  // Sits as a flex child of #desktop-app-contents (a flex column), so it docks
+  // along the bottom and pushes the repository view up rather than covering it.
+  flex: 0 0 auto;
+  height: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--box-background-color);
+  border-top: 1px solid var(--box-border-color);
+  box-shadow: 0 -2px 6px var(--shadow-color);
+
+  .git-cli-console-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: var(--spacing-half);
+    padding: var(--spacing-half) var(--spacing);
+
+    background: var(--box-alt-background-color);
+    border-bottom: 1px solid var(--box-border-color);
+
+    .git-cli-console-title {
+      font-weight: var(--font-weight-semibold);
+      margin-right: var(--spacing);
+    }
+
+    // The "show background commands" checkbox should sit inline, compact.
+    .checkbox-component {
+      margin: 0;
+      font-size: var(--font-size-sm);
+    }
+
+    .git-cli-console-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-half);
+      margin-left: auto;
+    }
+
+    .git-cli-console-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-third);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary-color);
+      cursor: pointer;
+      border-radius: var(--border-radius);
+
+      &:hover {
+        color: var(--text-color);
+        background: var(--box-selected-background-color);
+      }
+    }
+  }
+
+  .git-cli-console-empty {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing);
+    color: var(--text-secondary-color);
+    font-style: italic;
+    text-align: center;
+  }
+
+  .git-cli-console-list {
+    flex-grow: 1;
+    margin: 0;
+    padding: var(--spacing-half) 0;
+    list-style: none;
+    overflow-y: auto;
+
+    font-family: var(--font-family-monospace);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+  }
+
+  .git-cli-console-entry {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-half);
+    padding: 0 var(--spacing);
+    white-space: pre-wrap;
+    word-break: break-all;
+
+    &:hover {
+      background: var(--diff-hover-background-color);
+    }
+
+    .git-cli-console-time {
+      flex-shrink: 0;
+      color: var(--text-secondary-color);
+      opacity: 0.8;
+    }
+
+    .git-cli-console-command {
+      flex-grow: 1;
+
+      .prompt {
+        color: var(--text-secondary-color);
+        user-select: none;
+      }
+    }
+
+    .git-cli-console-exit {
+      flex-shrink: 0;
+      color: var(--error-color);
+      font-style: normal;
+    }
+
+    &.failed .git-cli-console-command {
+      color: var(--error-color);
+    }
+  }
+}

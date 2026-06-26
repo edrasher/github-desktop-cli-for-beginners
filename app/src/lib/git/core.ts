@@ -17,6 +17,7 @@ import { kStringMaxLength } from 'buffer'
 import { withHooksEnv } from '../hooks/with-hooks-env'
 import { coerceToString } from './coerce-to-string'
 import { pushTerminalChunk } from './push-terminal-chunk'
+import { recordGitCommand } from '../git-cli-log'
 
 export const isMaxBufferExceededError = (
   error: unknown
@@ -279,6 +280,9 @@ export async function git(
         async env => {
           const commandName = `${name}: git ${args.join(' ')}`
 
+          const startTime =
+            performance && performance.now ? performance.now() : null
+
           const result = await GitPerf.measure(commandName, () =>
             exec(args, path, {
               ...opts,
@@ -320,6 +324,18 @@ export async function git(
           })
 
           const exitCode = result.exitCode
+
+          // Record every executed git command for the "CLI for beginners"
+          // console. This is the single chokepoint all git operations flow
+          // through, so capturing here gives us complete coverage.
+          recordGitCommand({
+            name,
+            args,
+            path,
+            exitCode,
+            durationMs:
+              startTime !== null ? performance.now() - startTime : null,
+          })
 
           let gitError: DugiteError | null = null
           const acceptableExitCode = opts.successExitCodes

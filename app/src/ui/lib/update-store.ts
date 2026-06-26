@@ -25,6 +25,16 @@ import { gte, SemVer } from 'semver'
 import { getVersion } from './app-proxy'
 import { getUserAgent } from '../../lib/http'
 
+/**
+ * This fork ("GitHub Desktop CLI for Beginners") has no release server of its
+ * own.
+ * Automatic and manual update checks are disabled so the app never fetches — and
+ * potentially applies — releases from the upstream GitHub Desktop feed, which
+ * would overwrite this build. If you set up your own release infrastructure,
+ * flip this to true and point __UPDATES_URL__ at your feed.
+ */
+const enableAutomaticUpdates: boolean = false
+
 /** The last version a showcase was seen. */
 export const lastShowCaseVersionSeen = 'version-of-last-showcase'
 
@@ -198,6 +208,11 @@ class UpdateStore {
    *                       attempt to retrieve the latest available deployment.
    */
   public async checkForUpdates(inBackground: boolean, skipGuidCheck: boolean) {
+    // Updates are disabled for this fork; never reach out to the upstream feed.
+    if (!enableAutomaticUpdates) {
+      return
+    }
+
     // An update has been downloaded and the app is waiting to be restarted.
     // Checking for updates again may result in the running app being nuked
     // when it finds a subsequent update on Windows, or the "Quit and Update"

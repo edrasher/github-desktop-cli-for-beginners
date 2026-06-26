@@ -271,6 +271,12 @@ export interface IAppState {
   /** Whether or not the app should show the commit length warning */
   readonly showCommitLengthWarning: boolean
 
+  /**
+   * Whether or not the "Git CLI console" panel is visible. When on, the app
+   * shows the underlying git commands it runs so beginners can learn the CLI.
+   */
+  readonly showGitCliConsole: boolean
+
   /** The current setting for whether the user has disable usage reports */
   readonly optOutOfUsageTracking: boolean
   /**

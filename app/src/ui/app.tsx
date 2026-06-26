@@ -72,6 +72,7 @@ import { Welcome } from './welcome'
 import { AppMenuBar } from './app-menu'
 import { UpdateAvailable, renderBanner } from './banners'
 import { Preferences } from './preferences'
+import { GitCliConsole } from './git-cli-console'
 import { EditCopilotBYOKProviderDialog } from './copilot/edit-byok-provider-dialog'
 import { EditCopilotBYOKModelDialog } from './copilot/edit-byok-model-dialog'
 import { ConfirmDeleteCopilotBYOKProviderDialog } from './copilot/confirm-delete-byok-provider-dialog'
@@ -1677,6 +1678,7 @@ export class App extends React.Component<IAppProps, IAppState> {
             selectedExternalEditor={this.state.selectedExternalEditor}
             useWindowsOpenSSH={this.state.useWindowsOpenSSH}
             showCommitLengthWarning={this.state.showCommitLengthWarning}
+            showGitCliConsole={this.state.showGitCliConsole}
             notificationsEnabled={this.state.notificationsEnabled}
             optOutOfUsageTracking={this.state.optOutOfUsageTracking}
             useExternalCredentialHelper={this.state.useExternalCredentialHelper}
@@ -3178,6 +3180,7 @@ export class App extends React.Component<IAppProps, IAppState> {
       currentDragElement !== null && currentDragElement.type === DragType.Commit
     return classNames({
       'commit-being-dragged': isCommitBeingDragged,
+      'with-git-cli-console': this.state.showGitCliConsole,
     })
   }
 
@@ -3190,10 +3193,23 @@ export class App extends React.Component<IAppProps, IAppState> {
         {this.renderToolbar()}
         {this.renderBanner()}
         {this.renderRepository()}
+        {this.renderGitCliConsole()}
         {this.renderPopups()}
         {this.renderDragElement()}
       </div>
     )
+  }
+
+  private renderGitCliConsole() {
+    if (!this.state.showGitCliConsole) {
+      return null
+    }
+
+    return <GitCliConsole onClose={this.onCloseGitCliConsole} />
+  }
+
+  private onCloseGitCliConsole = () => {
+    this.props.dispatcher.setShowGitCliConsole(false)
   }
 
   private renderRepositoryList = (): JSX.Element => {

@@ -1,7 +1,7 @@
 {
   "name": "desktop",
-  "productName": "GitHub Desktop",
-  "bundleID": "com.github.GitHubClient",
+  "productName": "GitHub Desktop CLI for Beginners",
+  "bundleID": "com.github.GitHubClientBeginners",
   "companyName": "GitHub, Inc.",
   "version": "3.6.0",
   "main": "./main.js",

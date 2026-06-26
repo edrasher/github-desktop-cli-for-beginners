@@ -233,7 +233,7 @@ function packageApp() {
     // Windows
     win32metadata: {
       CompanyName: getCompanyName(),
-      FileDescription: '',
+      FileDescription: getProductName(),
       OriginalFilename: '',
       ProductName: getProductName(),
       InternalName: getProductName(),

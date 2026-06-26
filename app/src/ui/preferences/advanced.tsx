@@ -10,10 +10,12 @@ interface IAdvancedPreferencesProps {
   readonly optOutOfUsageTracking: boolean
   readonly useExternalCredentialHelper: boolean
   readonly repositoryIndicatorsEnabled: boolean
+  readonly showGitCliConsole: boolean
   readonly onUseWindowsOpenSSHChanged: (checked: boolean) => void
   readonly onOptOutofReportingChanged: (checked: boolean) => void
   readonly onUseExternalCredentialHelperChanged: (checked: boolean) => void
   readonly onRepositoryIndicatorsEnabledChanged: (enabled: boolean) => void
+  readonly onShowGitCliConsoleChanged: (checked: boolean) => void
 }
 
 interface IAdvancedPreferencesState {
@@ -74,6 +76,12 @@ export class Advanced extends React.Component<
     this.props.onUseWindowsOpenSSHChanged(event.currentTarget.checked)
   }
 
+  private onShowGitCliConsoleChanged = (
+    event: React.FormEvent<HTMLInputElement>
+  ) => {
+    this.props.onShowGitCliConsoleChanged(event.currentTarget.checked)
+  }
+
   private reportDesktopUsageLabel() {
     return (
       <span>
@@ -86,6 +94,29 @@ export class Advanced extends React.Component<
   public render() {
     return (
       <DialogContent>
+        <div className="advanced-section">
+          <h2>Learning</h2>
+          <Checkbox
+            label="Show the Git CLI console"
+            value={
+              this.props.showGitCliConsole
+                ? CheckboxValue.On
+                : CheckboxValue.Off
+            }
+            onChange={this.onShowGitCliConsoleChanged}
+            ariaDescribedBy="git-cli-console-description"
+          />
+          <div
+            id="git-cli-console-description"
+            className="settings-description"
+          >
+            <p>
+              Display a panel that shows the underlying <code>git</code> command
+              line operations as Desktop runs them. A handy way to learn the git
+              CLI by example while you work.
+            </p>
+          </div>
+        </div>
         <div className="advanced-section">
           <h2>Background updates</h2>
           <Checkbox
